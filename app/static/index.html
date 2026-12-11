@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataCraft — 7-Day Data Analytics Mastery</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-home" class="brand" type="button" title="Go to Dashboard">
+        <span class="brand-mark">DC</span>
+        <span class="brand-text">
+          <strong>DataCraft</strong>
+          <small>7-Day Analytics Bootcamp</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-metrics">
+      <div class="metric-pill" id="pill-progress" title="Completed practice drills">
+        <span class="metric-label">Drills</span>
+        <span class="metric-value" id="val-progress">0 / 30</span>
+      </div>
+      <div class="metric-pill pill-ind" id="pill-independence" title="Independence Score (Solo vs Hints/Solutions)">
+        <span class="metric-label">Independence</span>
+        <span class="metric-value" id="val-independence">100%</span>
+      </div>
+      <div class="metric-pill pill-timer hidden" id="pill-timer" title="Active Timed Test Countdown">
+        <span class="metric-label">Exam Timer</span>
+        <span class="metric-value" id="val-timer">00:00</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-schema" class="btn btn-ghost" type="button">Schema Explorer</button>
+      <button id="btn-cheatsheet" class="btn btn-ghost" type="button">Quick Cheat Sheet</button>
+      <button id="btn-downloads" class="btn btn-ghost" type="button">Practice Files</button>
+      <button id="btn-nopaste" class="btn btn-toggle" type="button" aria-pressed="false" title="Block pasting code into editors to train pure recall">
+        No-Paste: <span id="val-nopaste">OFF</span>
+      </button>
+      <button id="btn-theme" class="btn btn-ghost" type="button" title="Toggle Dark/Light Theme">Theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button id="nav-dashboard" class="nav-dashboard active" type="button">
+          Dashboard &amp; Scorecard
+        </button>
+      </div>
+      <nav id="roadmap-nav" class="roadmap-nav" aria-label="7-Day Curriculum"></nav>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <!-- Dynamic views rendered here -->
+    </main>
+  </div>
+
+  <!-- Schema Explorer Modal -->
+  <dialog id="dialog-schema" class="modal modal-wide">
+    <div class="modal-header">
+      <h2>NovaCart E-Commerce Star Schema</h2>
+      <button class="btn btn-ghost modal-close" data-close="dialog-schema" type="button">&times;</button>
+    </div>
+    <div class="modal-body" id="schema-modal-body">
+      <p class="muted">Loading schema...</p>
+    </div>
+  </dialog>
+
+  <!-- Quick Revision Cheat Sheet Modal -->
+  <dialog id="dialog-cheatsheet" class="modal modal-wide">
+    <div class="modal-header">
+      <h2>Quick Revision &amp; Syntax Cheat Sheet</h2>
+      <button class="btn btn-ghost modal-close" data-close="dialog-cheatsheet" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="cs-controls">
+        <div class="cs-tabs" id="cs-tabs"></div>
+        <input id="cs-search" class="input" type="search" placeholder="Search functions or concepts (e.g. LAG, transform, XLOOKUP, CALCULATE)..." />
+      </div>
+      <div id="cs-content" class="cs-content"></div>
+    </div>
+  </dialog>
+
+  <!-- Downloads & Excel Verifier Modal -->
+  <dialog id="dialog-downloads" class="modal">
+    <div class="modal-header">
+      <h2>Real Practice Files (.xlsx &amp; Power BI)</h2>
+      <button class="btn btn-ghost modal-close" data-close="dialog-downloads" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="download-card">
+        <h3>1. Microsoft Excel Practice Workbook</h3>
+        <p>Includes <code>Orders_Sample</code>, <code>Products_Lookup</code>, <code>Rate_Matrix</code>, <code>Messy_Data</code>, and <code>Practice_Tasks</code>.</p>
+        <a class="btn btn-primary" href="/api/exports/excel" download>Download novacart_excel_practice.xlsx</a>
+        <div class="upload-verify">
+          <label for="xlsx-upload"><strong>Verify your saved workbook formulas:</strong></label>
+          <div class="upload-row">
+            <input id="xlsx-upload" type="file" accept=".xlsx" />
+            <button id="btn-verify-xlsx" class="btn btn-secondary" type="button">Check Workbook</button>
+          </div>
+          <div id="xlsx-verify-results"></div>
+        </div>
+      </div>
+
+      <div class="download-card">
+        <h3>2. Power BI Star-Schema CSV Bundle</h3>
+        <p>Includes all 6 clean star-schema CSVs (<code>dim_date</code>, <code>dim_customers</code>, <code>dim_products</code>, <code>fact_orders</code>, <code>fact_order_items</code>, <code>fact_returns</code>) plus <code>powerbi_setup_guide.md</code>.</p>
+        <a class="btn btn-primary" href="/api/exports/powerbi" download>Download novacart_powerbi_bundle.zip</a>
+      </div>
+
+      <div class="download-card danger-zone">
+        <h3>Reset Local Progress</h3>
+        <p>Clear all completed drills, independence stats, and test history in <code>data/progress.db</code>.</p>
+        <button id="btn-reset-all" class="btn btn-danger" type="button">Reset All Progress</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
